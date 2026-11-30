@@ -691,3 +691,136 @@ main, .site-footer { position: relative; z-index: 1; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- GitHub contributions ---------- */
+
+.activity { max-width: 720px !important; margin-top: clamp(3.5rem, 7vw, 5rem); }
+.activity .eyebrow { margin-bottom: 1.25rem; text-align: center; }
+
+.contrib {
+  --cell: 10px;
+  --gap: 3px;
+  position: relative;
+  padding: 1.1rem 1.1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.contrib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+}
+.contrib-total { margin: 0; color: var(--gray-400); }
+.contrib-total strong { color: var(--fg-strong); font-weight: 500; font-variant-numeric: tabular-nums; }
+.contrib-profile {
+  color: var(--gray-500);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 400ms var(--ease);
+}
+.contrib-profile span { display: inline-block; transition: transform 400ms var(--ease); }
+.contrib-profile:hover { color: var(--fg-strong); }
+.contrib-profile:hover span { transform: translateX(3px); }
+
+.contrib-scroll { overflow-x: auto; scrollbar-width: none; }
+.contrib-scroll::-webkit-scrollbar { display: none; }
+.contrib-graph { width: max-content; margin-inline: auto; }
+
+.contrib-months {
+  display: grid;
+  column-gap: var(--gap);
+  margin-left: calc(1.9rem + var(--gap));
+  margin-bottom: 0.35rem;
+  color: var(--gray-500);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1;
+}
+.contrib-months span { white-space: nowrap; }
+
+.contrib-body { display: flex; gap: var(--gap); }
+.contrib-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: var(--gap);
+  width: 1.9rem;
+  color: var(--gray-600);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  line-height: var(--cell);
+}
+.contrib-weeks { display: flex; gap: var(--gap); }
+.contrib-week { display: grid; grid-template-rows: repeat(7, var(--cell)); row-gap: var(--gap); }
+
+.contrib-cell {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  outline: 1px solid rgba(255, 255, 255, 0.03);
+  outline-offset: -1px;
+}
+.contrib-cell[data-level='1'] { background: rgba(255, 255, 255, 0.2); }
+.contrib-cell[data-level='2'] { background: rgba(255, 255, 255, 0.42); }
+.contrib-cell[data-level='3'] { background: rgba(255, 255, 255, 0.68); }
+.contrib-cell[data-level='4'] { background: var(--fg-strong); box-shadow: 0 0 6px rgba(255, 255, 255, 0.35); }
+.contrib-cell-pad { visibility: hidden; }
+.contrib-cell-skeleton { animation: contrib-pulse 1.6s ease-in-out infinite; }
+@keyframes contrib-pulse { 50% { background: rgba(255, 255, 255, 0.09); } }
+
+/* Cells sweep in column by column once the graph scrolls into view. */
+.contrib-weeks .contrib-cell[data-level] { opacity: 0; transform: scale(0.3); }
+.contrib[data-inview='true'] .contrib-weeks .contrib-cell[data-level] {
+  animation: contrib-in 600ms var(--ease) forwards;
+  animation-delay: calc(var(--col) * 14ms);
+}
+@keyframes contrib-in { to { opacity: 1; transform: scale(1); } }
+.contrib-weeks .contrib-cell[data-tip] { transition: outline-color 200ms var(--ease); }
+.contrib-weeks .contrib-cell[data-tip]:hover { outline: 1px solid var(--fg-strong); outline-offset: 1px; }
+
+.contrib-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--gap);
+  margin-top: 0.75rem;
+  color: var(--gray-500);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+.contrib-legend span:first-child { margin-right: 0.3rem; }
+.contrib-legend span:last-child { margin-left: 0.3rem; }
+
+.contrib-tooltip {
+  position: absolute;
+  z-index: 5;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: rgba(12, 12, 12, 0.92);
+  color: var(--fg-strong);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% calc(-100% - 8px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 700px) {
+  .contrib { padding-inline: 0.8rem; }
+  .contrib-head { flex-direction: column; gap: 0.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contrib-weeks .contrib-cell[data-level] { opacity: 1; transform: none; }
+}

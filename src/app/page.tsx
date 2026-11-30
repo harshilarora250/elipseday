@@ -1,3 +1,4 @@
+import { GithubContributions } from '@/components/GithubContributions';
 import { GridBackground } from '@/components/GridBackground';
 import { ProjectList, ProjectRow } from '@/components/ProjectRow';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -74,6 +75,15 @@ export default function Home() {
               <ProjectRow project={project} key={project.number} />
             ))}
           </ProjectList>
+
+          <div className="activity">
+            <Reveal>
+              <Eyebrow>Commit history</Eyebrow>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <GithubContributions username={portfolio.github} />
+            </Reveal>
+          </div>
         </section>
 
         <section className="about section-gutter" id="about" aria-labelledby="about-title">

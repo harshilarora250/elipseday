@@ -2,6 +2,7 @@ export const portfolio = {
   name: 'Harshil Arora',
   role: 'Developer · Just building stuff',
   location: 'Dubai, United Arab Emirates',
+  github: 'harshilarora250',
   heroStatement: 'Welcome! Im a developer that just likes building stuff, and keeps exploring new things!',
   introduction:
     'Add a brief introduction here. Share who you are, what you do, and the kind of work you want to be known for.',
@@ -12,18 +13,8 @@ export const portfolio = {
   ],
   current: 'Add what you are working on now',
   projects: [
-    {
+      {
       number: '01',
-      name: 'Open Study',
-      type: 'Educational',
-      year: '2026 / in development',
-      description: 'The only study app you need.',
-      tags: ['open-source', 'study-tool', 'focus'],
-      href: 'https://open-study.elipseday.xyz/',
-      linkLabel: 'Project Link',
-    },
-    {
-      number: '02',
       name: 'Project Name Two',
       type: 'Project category',
       year: 'Year / status',
@@ -31,6 +22,16 @@ export const portfolio = {
       tags: ['Discipline', 'Technology'],
       href: 'https://example.com/project-two',
       linkLabel: 'Project link placeholder',
+    },
+    {
+      number: '02',
+      name: 'Open Study',
+      type: 'Educational',
+      year: '2026 / in development',
+      description: 'The only study app you need.',
+      tags: ['open-source', 'study-tool', 'focus'],
+      href: 'https://open-study.elipseday.xyz/',
+      linkLabel: 'Project Link',
     },
     {
       number: '03',
