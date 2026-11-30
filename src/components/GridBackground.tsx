@@ -7,7 +7,7 @@ const SPOT_RADIUS = 280;
 const DECAY = 0.925; // per 60fps frame
 
 /**
- * Full-viewport canvas grid. Lines brighten around the cursor and the cells
+ * Canvas grid that fills its parent (the hero). Lines brighten around the cursor and the cells
  * the cursor passes through glow, then fade out. Idles (no rAF) when nothing
  * is moving, and renders a static grid when reduced motion is requested.
  */
@@ -52,8 +52,9 @@ export function GridBackground() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const parent = canvas.parentElement;
+      width = parent?.clientWidth ?? window.innerWidth;
+      height = parent?.clientHeight ?? window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -164,28 +165,36 @@ export function GridBackground() {
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
-      if (pointer.targetPresence === 0) {
-        // Jump in from wherever the cursor entered rather than sweeping across the screen.
-        if (pointer.presence < 0.05) {
-          pointer.x = event.clientX;
-          pointer.y = event.clientY;
-        }
-      }
-      pointer.tx = event.clientX;
-      pointer.ty = event.clientY;
-      pointer.targetPresence = 1;
-      wake();
-    };
-
     const onLeave = () => {
       pointer.targetPresence = 0;
       wake();
     };
 
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        if (pointer.targetPresence !== 0) onLeave();
+        return;
+      }
+      if (pointer.targetPresence === 0) {
+        // Jump in from wherever the cursor entered rather than sweeping across the screen.
+        if (pointer.presence < 0.05) {
+          pointer.x = x;
+          pointer.y = y;
+        }
+      }
+      pointer.tx = x;
+      pointer.ty = y;
+      pointer.targetPresence = 1;
+      wake();
+    };
+
     resize();
-    window.addEventListener('resize', resize);
+    const resizeObserver = new ResizeObserver(resize);
+    if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
 
     if (!reduceMotion && finePointer) {
       window.addEventListener('pointermove', onMove, { passive: true });
@@ -195,7 +204,7 @@ export function GridBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      resizeObserver.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);

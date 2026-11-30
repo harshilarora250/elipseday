@@ -25,12 +25,12 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <GridBackground />
       <ScrollProgress />
       <SiteHeader name={portfolio.name} />
 
       <main id="main">
         <section className="hero page-gutter" id="top" aria-labelledby="hero-title">
+          <GridBackground />
           <Reveal className="hero-topline" delay={0.2} y={12}>
             <span className="status-dot" aria-hidden="true" />
             <span>{portfolio.role}</span>
