@@ -1,148 +1,174 @@
+import { GridBackground } from '@/components/GridBackground';
+import { ProjectList, ProjectRow } from '@/components/ProjectRow';
+import { SiteHeader } from '@/components/SiteHeader';
+import {
+  Magnetic,
+  Reveal,
+  ScrollLine,
+  ScrollProgress,
+  ScrollWords,
+  SplitText,
+  Stagger,
+  StaggerItem,
+} from '@/components/motion';
 import { portfolio } from '@/lib/portfolio';
 
-const leftNavigation = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-];
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="eyebrow">
+      <span className="eyebrow-slash" aria-hidden="true">//</span> {children}
+    </p>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-
-      <header className="site-header page-gutter">
-        <nav className="header-links header-links-left" aria-label="Main navigation">
-          {leftNavigation.map((item) => (
-            <a className="nav-pill" href={item.href} key={item.href}>{item.label}</a>
-          ))}
-        </nav>
-        <a className="wordmark" href="#top" aria-label={`${portfolio.name}, home`}>
-          {portfolio.name}
-        </a>
-        <nav className="header-links header-links-right" aria-label="Contact navigation">
-          <a className="nav-pill nav-pill-primary" href="#contact">Contact</a>
-        </nav>
-      </header>
+      <GridBackground />
+      <ScrollProgress />
+      <SiteHeader name={portfolio.name} />
 
       <main id="main">
         <section className="hero page-gutter" id="top" aria-labelledby="hero-title">
-          <div className="hero-topline">
+          <Reveal className="hero-topline" delay={0.2} y={12}>
+            <span className="status-dot" aria-hidden="true" />
             <span>{portfolio.role}</span>
+            <span className="hero-topline-sep" aria-hidden="true">/</span>
             <span>{portfolio.location}</span>
-          </div>
+          </Reveal>
 
-          <h1 id="hero-title">{portfolio.name}</h1>
+          <h1 id="hero-title">
+            <SplitText text={portfolio.name} onMount delay={0.35} />
+          </h1>
 
-          <div className="hero-bottom">
-            <p className="hero-statement">{portfolio.heroStatement}</p>
-            <a className="text-link" href="#work">
-              Explore selected work <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          <Reveal className="hero-bottom" delay={1.0} y={16}>
+            <p className="hero-statement">
+              <span className="prompt" aria-hidden="true">$</span> {portfolio.heroStatement}
+              <span className="caret" aria-hidden="true" />
+            </p>
+          </Reveal>
+
+          <Reveal className="hero-cta" delay={1.2} y={12}>
+            <Magnetic>
+              <a className="button" href="#work">
+                Explore selected work <span className="button-arrow" aria-hidden="true">↓</span>
+              </a>
+            </Magnetic>
+          </Reveal>
+
+          <Reveal className="scroll-cue" delay={1.6} y={0}>
+            <span aria-hidden="true" className="scroll-cue-line" />
+            <span>scroll</span>
+          </Reveal>
         </section>
 
         <section className="work section-gutter" id="work" aria-labelledby="work-title">
-          <div className="section-heading">
-            <p className="eyebrow">01 / Selected work</p>
+          <Reveal className="section-heading">
+            <Eyebrow>01 / Selected work</Eyebrow>
             <h2 id="work-title">Things in motion.</h2>
-          </div>
+          </Reveal>
 
-          <div className="project-list">
-            {portfolio.projects.map((project) => {
-              const content = (
-                <>
-                  <span className="project-number">{project.number}</span>
-                  <div className="project-main">
-                    <div className="project-title-row">
-                      <h3>{project.name}</h3>
-                    </div>
-                    <p className="project-description">{project.description}</p>
-                    <ul className="tag-list" aria-label="Project topics">
-                      {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                    </ul>
-                  </div>
-                  <div className="project-meta">
-                    <span>{project.type}</span>
-                    <span>{project.year}</span>
-                  </div>
-                </>
-              );
-
-              return project.href ? (
-                <a
-                  className="project-row project-row-link"
-                  href={project.href}
-                  key={project.number}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${project.name}: ${project.linkLabel}`}
-                >
-                  {content}
-                </a>
-              ) : (
-                <article className="project-row" key={project.number}>
-                  {content}
-                </article>
-              );
-            })}
-          </div>
+          <ProjectList>
+            {portfolio.projects.map((project) => (
+              <ProjectRow project={project} key={project.number} />
+            ))}
+          </ProjectList>
         </section>
 
         <section className="about section-gutter" id="about" aria-labelledby="about-title">
-          <div className="section-heading">
-            <p className="eyebrow">02 / A little context</p>
+          <Reveal className="section-heading">
+            <Eyebrow>02 / A little context</Eyebrow>
             <h2 id="about-title">A little about you.</h2>
-          </div>
+          </Reveal>
 
-          <div className="about-grid">
-            <p className="about-lead">{portfolio.introduction}</p>
-            <div className="about-copy">
-              {portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <p className="now-line"><span className="now-dot" aria-hidden="true" /> Currently: {portfolio.current}</p>
-            </div>
-          </div>
+          <ScrollWords className="about-lead" text={portfolio.introduction} />
+
+          <Stagger className="about-copy">
+            {portfolio.about.map((paragraph) => (
+              <StaggerItem key={paragraph}>
+                <p>{paragraph}</p>
+              </StaggerItem>
+            ))}
+            <StaggerItem>
+              <p className="now-line">
+                <span className="status-dot" aria-hidden="true" />
+                <span className="now-label">currently</span> {portfolio.current}
+              </p>
+            </StaggerItem>
+          </Stagger>
 
           <div className="milestones" aria-label="Selected milestones">
-            <p className="eyebrow">A few markers along the way</p>
-            {portfolio.milestones.map((milestone) => (
-              <div className="milestone" key={milestone.title}>
-                <span className="milestone-year">{milestone.year}</span>
-                <h3>{milestone.title}</h3>
-                <p>{milestone.detail}</p>
-              </div>
-            ))}
+            <Reveal>
+              <Eyebrow>A few markers along the way</Eyebrow>
+            </Reveal>
+            <div className="milestone-track">
+              <ScrollLine className="milestone-line" />
+              <Stagger>
+                {portfolio.milestones.map((milestone) => (
+                  <StaggerItem className="milestone" key={milestone.title}>
+                    <span className="milestone-node" aria-hidden="true" />
+                    <span className="milestone-year">{milestone.year}</span>
+                    <div>
+                      <h3>{milestone.title}</h3>
+                      <p>{milestone.detail}</p>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </div>
           </div>
         </section>
 
         <section className="contact section-gutter" id="contact" aria-labelledby="contact-title">
           <div className="contact-inner">
-            <p className="eyebrow">03 / Get in touch</p>
-            <h2 id="contact-title">Let’s start a<br /><em>conversation.</em></h2>
-            <p className="contact-copy">Replace this line with a short invitation to get in touch.</p>
-            <a className="contact-email" href={`mailto:${portfolio.email}`}>
-              {portfolio.email}
-            </a>
+            <Reveal>
+              <Eyebrow>03 / Get in touch</Eyebrow>
+            </Reveal>
+            <h2 id="contact-title">
+              <SplitText text="Let’s start a" stagger={0.025} />
+              <br />
+              <em><SplitText text="conversation." delay={0.3} stagger={0.03} /></em>
+            </h2>
+            <Reveal delay={0.4}>
+              <p className="contact-copy">Replace this line with a short invitation to get in touch.</p>
+            </Reveal>
+            <Reveal delay={0.55}>
+              <Magnetic strength={0.2}>
+                <a className="contact-email" href={`mailto:${portfolio.email}`}>
+                  {portfolio.email}
+                </a>
+              </Magnetic>
+            </Reveal>
           </div>
         </section>
       </main>
 
       <footer className="site-footer page-gutter">
-        <div className="footer-top">
-          <div>
-            <p className="eyebrow">Elsewhere</p>
+        <Reveal className="footer-top">
+          <div className="footer-social">
+            <Eyebrow>Elsewhere</Eyebrow>
             <ul className="social-list">
               {portfolio.socials.map((social) => (
                 <li key={social.label}>
                   <a href={social.href} target="_blank" rel="noreferrer">
-                    <span>{social.label}</span><span>{social.value}</span>
+                    <span>{social.label}</span>
+                    <span>{social.value}</span>
+                    <span className="social-arrow" aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}
-              <li><a href={`tel:${portfolio.phone}`}><span>Phone</span><span>{portfolio.phoneDisplay}</span></a></li>
+              <li>
+                <a href={`tel:${portfolio.phone}`}>
+                  <span>Phone</span>
+                  <span>{portfolio.phoneDisplay}</span>
+                  <span className="social-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
             </ul>
           </div>
-          <a className="back-to-top" href="#top">Back to top ↑</a>
-        </div>
+          <a className="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </Reveal>
         <div className="footer-bottom">
           <span>{portfolio.name}</span>
           <span>{portfolio.location}</span>
