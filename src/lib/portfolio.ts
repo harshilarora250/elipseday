@@ -20,7 +20,7 @@ export const portfolio = {
       year: '2026 / operational',
       description: 'FirtCommit is a beginner focused not-for-profit organization that hosts hackatons and events for beginners.',
       tags: ['hackatons', 'beginner-focused', 'non-profit'],
-      href: 'https://example.com/project-two',
+      href: 'https://www.firstcommit.xyz/',
       linkLabel: 'Project link placeholder',
     },
     {
