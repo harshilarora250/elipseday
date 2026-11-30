@@ -2,7 +2,7 @@ export const portfolio = {
   name: 'Harshil Arora',
   role: 'Developer · Just building stuff',
   location: 'Dubai, United Arab Emirates',
-  heroStatement: 'Write a short sentence about what you do and the work you care about.',
+  heroStatement: 'Welcome! Im a developer that just likes building stuff, and keeps exploring new things!',
   introduction:
     'Add a brief introduction here. Share who you are, what you do, and the kind of work you want to be known for.',
   about: [
@@ -14,13 +14,13 @@ export const portfolio = {
   projects: [
     {
       number: '01',
-      name: 'Project Name One',
-      type: 'Project category',
-      year: 'Year / status',
-      description: 'Add a concise description of the project, the problem it solves, and your contribution.',
-      tags: ['Skill', 'Tool', 'Focus'],
-      href: 'https://example.com/project-one',
-      linkLabel: 'Project link placeholder',
+      name: 'Open Study',
+      type: 'Educational',
+      year: '2026 / in development',
+      description: 'The only study app you need.',
+      tags: ['open-source', 'study-tool', 'focus'],
+      href: 'https://open-study.elipseday.xyz/',
+      linkLabel: 'Project Link',
     },
     {
       number: '02',
@@ -49,11 +49,12 @@ export const portfolio = {
     { year: '20XX', title: 'A third milestone', detail: 'Keep this note brief and specific.' },
   ],
   socials: [
-    { label: 'Platform one', value: 'your-handle', href: 'https://example.com/social-one' },
+    { label: 'Signal', value: '@elipseday.67', href: 'https://example.com/social-one' },
     { label: 'Platform two', value: 'your-handle', href: 'https://example.com/social-two' },
     { label: 'Platform three', value: 'your-handle', href: 'https://example.com/social-three' },
   ],
   email: 'harora@elipseday.xyz',
+  emailDisplay: 'harora[at]elipseday.xyz',
   phone: '+1000',
   phoneDisplay: '+1 000 000 0000',
   copyright: '© 2026 Harshil Arora',

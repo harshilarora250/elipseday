@@ -136,7 +136,7 @@ export default function Home() {
             <Reveal delay={0.55}>
               <Magnetic strength={0.2}>
                 <a className="contact-email" href={`mailto:${portfolio.email}`}>
-                  {portfolio.email}
+                  {portfolio.emailDisplay}
                 </a>
               </Magnetic>
             </Reveal>
