@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { MotionProvider } from '@/components/motion';
 import { SmoothScroll } from '@/components/SmoothScroll';
+import { Cursor } from '@/components/Cursor';
 import 'lenis/dist/lenis.css';
 import { portfolio } from '@/lib/portfolio';
 import './globals.css';
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <SmoothScroll />
+        <Cursor />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

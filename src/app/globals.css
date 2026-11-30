@@ -215,6 +215,73 @@ main, .site-footer { position: relative; z-index: 1; }
 .split-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .split-char { display: inline-block; will-change: transform; }
 
+/* Gradient text. Applied per letter on split headings so transformed spans keep the fill. */
+.hero h1 .split-char,
+.contact h2 .split-char {
+  background: linear-gradient(180deg, #ffffff 20%, #c9c9c9 62%, #6f6f6f 108%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.contact h2 em .split-char {
+  background-image: linear-gradient(180deg, #d4d4d4 10%, #8a8a8a 70%, #4f4f4f 110%);
+}
+.project-title-row h3,
+.milestone h3 {
+  background: linear-gradient(180deg, #ffffff 35%, #a8a8a8 115%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Custom cursor ---------- */
+
+.has-custom-cursor,
+.has-custom-cursor * { cursor: none !important; }
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+.cursor[data-visible='true'] { opacity: 1; }
+.cursor-pointer,
+.cursor-glow { position: absolute; top: 0; left: 0; }
+
+/* The arrow's tip sits at (2, 1) in the SVG, so shift it onto the hotspot. */
+.cursor-pointer svg {
+  display: block;
+  translate: -2px -1px;
+  transform-origin: 2px 1px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.12));
+  transition: transform 380ms var(--ease), filter 380ms var(--ease);
+}
+.cursor[data-hover='true'] .cursor-pointer svg {
+  transform: rotate(-12deg) scale(1.1);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+}
+.cursor[data-pressed='true'] .cursor-pointer svg { transform: rotate(-6deg) scale(0.88); transition-duration: 120ms; }
+
+/* Soft halo that trails just behind the tip. */
+.cursor-glow span {
+  position: absolute;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+  transition: width 400ms var(--ease), height 400ms var(--ease), background 400ms var(--ease);
+}
+.cursor[data-hover='true'] .cursor-glow span {
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 70%);
+}
+
 .status-dot {
   position: relative;
   flex: none;
