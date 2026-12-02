@@ -4,7 +4,7 @@ A single-page, monochrome portfolio built with Next.js and static local content.
 
 ## Edit the portfolio
 
-Update the copy, projects, milestones, and links in [`src/lib/portfolio.ts`](src/lib/portfolio.ts), then commit and push the changes. The site has no admin portal, API backend, database, or image upload service.
+<!-- Update the copy, projects, milestones, and links in [`src/lib/portfolio.ts`](src/lib/portfolio.ts), then commit and push the changes. The site has no admin portal, API backend, database, or image upload service. -->
 
 ## Run locally
 
