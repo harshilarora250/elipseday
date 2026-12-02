@@ -5,7 +5,7 @@ export const portfolio = {
   github: 'harshilarora250',
   heroStatement: 'Welcome! Im a developer that just likes building stuff, and keeps exploring new things!',
   introduction:
-    'Im Harshil, a young developer that just likes building stuff, mainly in software, but Im trying to get into Hardware, and Cybersecurity.',
+    'Im Harshil, a young developer that just likes building stuff, mainly in software, learning Hardware, and Cybersecurity.',
   about: [
     'Use this space for a short bio. Keep it personal, clear, and focused on the experience that matters to your audience.',
     'Describe a current project, the problem it addresses, and what makes your approach distinct.',
