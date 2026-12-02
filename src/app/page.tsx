@@ -89,7 +89,7 @@ export default function Home() {
         <section className="about section-gutter" id="about" aria-labelledby="about-title">
           <Reveal className="section-heading">
             <Eyebrow>02 / A little context</Eyebrow>
-            <h2 id="about-title">A little about you.</h2>
+            <h2 id="about-title">A little about me.</h2>
           </Reveal>
 
           <ScrollWords className="about-lead" text={portfolio.introduction} />
